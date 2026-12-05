@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Torra Alta — Cafés de Especialidade. Grãos selecionados de origem única, torrados artesanalmente em pequenos lotes.">
+  <title>Torra Alta | Cafés de Especialidade</title>
+
+  <!-- Importação de Tipografia Google Fonts (Playfair Display para títulos e Plus Jakarta Sans para corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. RESET & VARIÁVEIS GLOBAIS
+       ========================================================================== */
+    :root {
+      --cor-primaria: #2c1e16;        /* Castanho Espresso Profundo */
+      --cor-secundaria: #4a3525;      /* Castanho Torra Média */
+      --cor-destaque: #c86d3b;        /* Terracota / Âmbar Quente */
+      --cor-destaque-hover: #a85629;
+      --cor-fundo: #faf6f1;           /* Creme Suave */
+      --cor-fundo-alt: #f2ebe1;       /* Areia / Latte Claro */
+      --cor-superficie: #ffffff;      /* Branco Puro para Cartões */
+      --cor-texto: #2b2623;           /* Cinzento Carvão Quente */
+      --cor-texto-suave: #6b615a;     /* Cinzento Castanho */
+      --cor-borda: #e5dcd2;
+
+      --fonte-titulo: 'Playfair Display', Georgia, serif;
+      --fonte-corpo: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --raio-sm: 8px;
+      --raio-md: 14px;
+      --raio-lg: 22px;
+
+      --sombra-suave: 0 10px 30px rgba(44, 30, 22, 0.06);
+      --sombra-hover: 0 18px 40px rgba(44, 30, 22, 0.12);
+      --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--fonte-corpo);
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+      overflow-x: hidden; /* Garante ausência total de rolagem horizontal */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Contentor Centralizado Padrão */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Tipografia e Títulos de Secção */
+    .secao-cabecalho {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .etiqueta-secao {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cor-destaque);
+      margin-bottom: 0.75rem;
+    }
+
+    .titulo-secao {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--cor-primaria);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .descricao-secao {
+      color: var(--cor-texto-suave);
+      font-size: 1.05rem;
+    }
+
+    /* Botões Reutilizáveis */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: var(--raio-sm);
+      font-family: var(--fonte-corpo);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transicao);
+    }
+
+    .btn-primario {
+      background-color: var(--cor-destaque);
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--cor-destaque-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(200, 109, 59, 0.3);
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+    }
+
+    .btn-secundario:hover {
+      background-color: #ffffff;
+      color: var(--cor-primaria);
+      border-color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--cor-primaria);
+      color: var(--cor-primaria);
+      width: 100%;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       2. HEADER & MENU HAMBÚRGUER FUNCIONAL EM CSS PURO
+       ========================================================================== */
+    .cabecalho-principal {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(250, 246, 241, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 1rem 0;
+    }
+
+    .cabecalho-conteudo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logotipo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--fonte-titulo);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cor-primaria);
+    }
+
+    .logotipo-icone {
+      width: 34px;
+      height: 34px;
+      background-color: var(--cor-primaria);
+      color: var(--cor-fundo);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    /* Navegação Desktop */
+    .nav-principal {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .nav-lista {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--cor-primaria);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: var(--transicao);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--cor-destaque);
+      transition: var(--transicao);
+    }
+
+    .nav-link:hover {
+      color: var(--cor-destaque);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Botão do Carrinho no Header */
+    .acoes-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-carrinho {
+      position: relative;
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--raio-sm);
+      font-family: var(--fonte-corpo);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transicao);
+    }
+
+    .btn-carrinho:hover {
+      background-color: var(--cor-destaque);
+    }
+
+    .contador-carrinho {
+      background-color: var(--cor-destaque);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      transition: var(--transicao);
+    }
+
+    .btn-carrinho:hover .contador-carrinho {
+      background-color: var(--cor-primaria);
+    }
+
+    /* Checkbox Oculto para Menu Hambúrguer em CSS Puro */
+    .menu-toggle-checkbox {
+      display: none;
+    }
+
+    .menu-hamburguer-label {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      cursor: pointer;
+      z-index: 1002;
+    }
+
+    .menu-hamburguer-label span {
+      display: block;
+      height: 2.5px;
+      width: 100%;
+      background-color: var(--cor-primaria);
+      border-radius: 3px;
+      transition: var(--transicao);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION (APRESENTAÇÃO PRINCIPAL)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 84vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(
+          105deg,
+          rgba(28, 18, 12, 0.88) 0%,
+          rgba(44, 30, 22, 0.72) 55%,
+          rgba(44, 30, 22, 0.45) 100%
+        ),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80')
+          center/cover no-repeat;
+      color: #ffffff;
+      padding: 5rem 0;
+    }
+
+    .hero-conteudo {
+      max-width: 650px;
+      animation: surgirSuave 0.9s ease-out forwards;
+    }
+
+    @keyframes surgirSuave {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-selo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-titulo {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2.5rem, 5.5vw, 4.1rem);
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitulo {
+      font-size: 1.125rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2.25rem;
+      max-width: 560px;
+    }
+
+    .hero-botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       4. SECÇÃO SOBRE / ARTESANATO DA TORRA
+       ========================================================================== */
+    .secao-sobre {
+      padding: 6rem 0;
+      background-color: var(--cor-fundo);
+    }
+
+    .sobre-grelha {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .sobre-figura {
+      position: relative;
+      border-radius: var(--raio-lg);
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .sobre-figura img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .sobre-figura:hover img {
+      transform: scale(1.03);
+    }
+
+    .sobre-legenda {
+      background-color: var(--cor-primaria);
+      color: var(--cor-fundo);
+      padding: 0.85rem 1.25rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .sobre-texto h2 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      color: var(--cor-primaria);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .sobre-texto p {
+      color: var(--cor-texto-suave);
+      margin-bottom: 1.25rem;
+    }
+
+    .pilares-lista {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .pilar-item strong {
+      display: block;
+      font-family: var(--fonte-titulo);
+      font-size: 1.5rem;
+      color: var(--cor-destaque);
+    }
+
+    .pilar-item span {
+      font-size: 0.85rem;
+      color: var(--cor-texto-suave);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. SECÇÃO PRODUTOS & SERVIÇOS (CATÁLOGO DE GRÃOS)
+       ========================================================================== */
+    .secao-produtos {
+      padding: 6rem 0;
+      background-color: var(--cor-fundo-alt);
+    }
+
+    .produtos-grelha {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .cartao-produto {
+      background-color: var(--cor-superficie);
+      border-radius: var(--raio-md);
+      overflow: hidden;
+      border: 1px solid var(--cor-borda);
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transicao);
+    }
+
+    .cartao-produto:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra-hover);
+    }
+
+    .produto-imagem-wrapper {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background-color: #e9dfd5;
+    }
+
+    .produto-imagem-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .cartao-produto:hover .produto-imagem-wrapper img {
+      transform: scale(1.06);
+    }
+
+    .produto-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .produto-corpo {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .produto-notas {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cor-destaque);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .produto-titulo {
+      font-family: var(--fonte-titulo);
+      font-size: 1.35rem;
+      color: var(--cor-primaria);
+      margin-bottom: 0.6rem;
+    }
+
+    .produto-descricao {
+      font-size: 0.92rem;
+      color: var(--cor-texto-suave);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .produto-rodape {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .produto-preco {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--cor-primaria);
+    }
+
+    .produto-preco small {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--cor-texto-suave);
+    }
+
+    /* ==========================================================================
+       6. SECÇÃO EXPERIÊNCIAS & SERVIÇOS DE SUBSCRIÇÃO
+       ========================================================================== */
+    .secao-servicos {
+      padding: 6rem 0;
+      background-color: var(--cor-fundo);
+    }
+
+    .servicos-grelha {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .cartao-servico {
+      background-color: var(--cor-superficie);
+      padding: 2.25rem;
+      border-radius: var(--raio-md);
+      border: 1px solid var(--cor-borda);
+      transition: var(--transicao);
+    }
+
+    .cartao-servico:hover {
+      border-color: var(--cor-destaque);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .servico-icone {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--raio-sm);
+      background-color: var(--cor-fundo-alt);
+      color: var(--cor-destaque);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cartao-servico h3 {
+      font-family: var(--fonte-titulo);
+      font-size: 1.3rem;
+      color: var(--cor-primaria);
+      margin-bottom: 0.75rem;
+    }
+
+    .cartao-servico p {
+      color: var(--cor-texto-suave);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       7. SECÇÃO DE CONTACTO E FORMULÁRIO
+       ========================================================================== */
+    .secao-contacto {
+      padding: 6rem 0;
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    .contacto-grelha {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contacto-info .etiqueta-secao {
+      color: #e69d73;
+    }
+
+    .contacto-info h2 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .contacto-info p {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+    }
+
+    .contacto-detalhes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .detalhe-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .detalhe-icone {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: var(--raio-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .detalhe-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .detalhe-item span {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Formulário Estilizado */
+    .formulario-cartao {
+      background-color: var(--cor-superficie);
+      color: var(--cor-texto);
+      padding: 2.5rem;
+      border-radius: var(--raio-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .campo-grupo {
+      margin-bottom: 1.25rem;
+    }
+
+    .campo-grupo label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cor-primaria);
+      margin-bottom: 0.45rem;
+    }
+
+    .campo-controlo {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--cor-borda);
+      border-radius: var(--raio-sm);
+      font-family: var(--fonte-corpo);
+      font-size: 0.95rem;
+      color: var(--cor-texto);
+      background-color: var(--cor-fundo);
+      transition: var(--transicao);
+    }
+
+    .campo-controlo:focus {
+      outline: none;
+      border-color: var(--cor-destaque);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(200, 109, 59, 0.12);
+    }
+
+    textarea.campo-controlo {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .feedback-formulario {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--raio-sm);
+      background-color: #e7f5ec;
+      color: #1b6b3a;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid #b7e2c7;
+    }
+
+    .feedback-formulario.ativo {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. ELEMENTO INTERATIVO ESTILIZADO: MODAL DE CARRINHO DE COMPRAS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(24, 15, 10, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transicao);
+    }
+
+    .modal-overlay.aberto {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-carrinho {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--cor-superficie);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-overlay.aberto .modal-carrinho {
+      transform: translateX(0);
+    }
+
+    .modal-cabecalho {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--cor-borda);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-cabecalho h3 {
+      font-family: var(--fonte-titulo);
+      font-size: 1.35rem;
+      color: var(--cor-primaria);
+    }
+
+    .btn-fechar-modal {
+      background: var(--cor-fundo-alt);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      color: var(--cor-primaria);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: var(--transicao);
+    }
+
+    .btn-fechar-modal:hover {
+      background-color: var(--cor-destaque);
+      color: #ffffff;
+    }
+
+    .modal-corpo {
+      flex-grow: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .carrinho-vazio {
+      text-align: center;
+      color: var(--cor-texto-suave);
+      padding: 3rem 1rem;
+    }
+
+    .item-carrinho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .item-carrinho-info h4 {
+      font-size: 0.95rem;
+      color: var(--cor-primaria);
+      margin-bottom: 0.2rem;
+    }
+
+    .item-carrinho-info span {
+      font-size: 0.85rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .btn-remover-item {
+      background: none;
+      border: none;
+      color: #b83b3b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .modal-rodape {
+      padding: 1.5rem;
+      border-top: 1px solid var(--cor-borda);
+      background-color: var(--cor-fundo);
+    }
+
+    .linha-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cor-primaria);
+      margin-bottom: 1rem;
+    }
+
+    /* Notificação Toast ao Adicionar Produto */
+    .toast-notificacao {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 3000;
+      opacity: 0;
+      transition: var(--transicao);
+    }
+
+    .toast-notificacao.visivel {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       9. RODAPÉ (FOOTER)
+       ========================================================================== */
+    .rodape-principal {
+      background-color: #1c120d;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 2.5rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .rodape-conteudo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .rodape-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .rodape-links a:hover {
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       10. MEDIA QUERIES (RESPONSIVIDADE: DESKTOP, TABLET E MOBILE)
+       ========================================================================== */
+
+    /* Breakpoint 1: Desktop Médio / Portáteis Pequenos (até 1100px) */
+    @media (max-width: 1100px) {
+      .sobre-grelha,
+      .contacto-grelha {
+        gap: 2.5rem;
+      }
+
+      .produtos-grelha,
+      .servicos-grelha {
+        gap: 1.5rem;
+      }
+    }
+
+    /* Breakpoint 2: Tablet (768px a 1024px) */
+    @media (max-width: 1024px) {
+      .sobre-grelha {
+        grid-template-columns: 1fr;
+      }
+
+      .sobre-figura img {
+        height: 380px;
+      }
+
+      .produtos-grelha {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .servicos-grelha {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contacto-grelha {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Breakpoint 3: Mobile (até 767px) - Ativa Menu Hambúrguer em CSS Puro */
+    @media (max-width: 767px) {
+      .menu-hamburguer-label {
+        display: flex;
+      }
+
+      .nav-principal {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 78%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--cor-fundo);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 2rem;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+        transition: right 0.35s ease;
+        z-index: 1001;
+      }
+
+      .nav-lista {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        width: 100%;
+      }
+
+      .nav-link {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      /* Abertura do menu lateral quando o checkbox está marcado */
+      .menu-toggle-checkbox:checked ~ .nav-principal {
+        right: 0;
+      }
+
+      /* Animação dos traços do ícone hambúrguer para 'X' */
+      .menu-toggle-checkbox:checked ~ .acoes-cabecalho .menu-hamburguer-label span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+      }
+
+      .menu-toggle-checkbox:checked ~ .acoes-cabecalho .menu-hamburguer-label span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle-checkbox:checked ~ .acoes-cabecalho .menu-hamburguer-label span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      .hero {
+        min-height: 76vh;
+        padding: 4rem 0;
+      }
+
+      .hero-botoes {
+        flex-direction: column;
+      }
+
+      .hero-botoes .btn {
+        width: 100%;
+      }
+
+      .produtos-grelha,
+      .servicos-grelha {
+        grid-template-columns: 1fr;
+      }
+
+      .pilares-lista {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .formulario-cartao {
+        padding: 1.75rem;
+      }
+
+      .rodape-conteudo {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER COM NAVEGAÇÃO SEMÂNTICA E MENU MOBILE EM CSS PURO
+       ======================================================================== -->
+  <header class="cabecalho-principal">
+    <div class="container cabecalho-conteudo">
+      <a href="#inicio" class="logotipo" aria-label="Página inicial Torra Alta">
+        <span class="logotipo-icone" aria-hidden="true">☕</span>
+        <span>Torra Alta</span>
+      </a>
+
+      <!-- Controlo CSS puro para o menu hambúrguer -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" aria-label="Abrir menu de navegação">
+
+      <nav class="nav-principal" aria-label="Navegação principal">
+        <ul class="nav-lista">
+          <li><a href="#inicio" class="nav-link" onclick="fecharMenuMobile()">Início</a></li>
+          <li><a href="#sobre" class="nav-link" onclick="fecharMenuMobile()">A Nossa Torra</a></li>
+          <li><a href="#cafes" class="nav-link" onclick="fecharMenuMobile()">Cafés de Origem</a></li>
+          <li><a href="#servicos" class="nav-link" onclick="fecharMenuMobile()">Experiências</a></li>
+          <li><a href="#contacto" class="nav-link" onclick="fecharMenuMobile()">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes-cabecalho">
+        <button type="button" class="btn-carrinho" id="abrir-carrinho" aria-label="Abrir carrinho de compras">
+          <span>Cesto</span>
+          <span class="contador-carrinho" id="contador-carrinho">0</span>
+        </button>
+
+        <label for="menu-toggle" class="menu-hamburguer-label" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL (MAIN)
+       ======================================================================== -->
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-conteudo">
+          <span class="hero-selo">✦ Torrefação Artesanal em Pequenos Lotes</span>
+          <h1 class="hero-titulo">O rigor da origem em cada chávena de café.</h1>
+          <p class="hero-subtitulo">
+            Selecionamos microlotes acima de 86 pontos SCA diretamente de produtores sustentáveis e torramos semanalmente para preservar os aromas naturais de cada grão.
+          </p>
+          <div class="hero-botoes">
+            <a href="#cafes" class="btn btn-primario">Explorar Cafés</a>
+            <a href="#sobre" class="btn btn-secundario">Conhecer o Processo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECÇÃO SOBRE / ARTESANATO -->
+    <section id="sobre" class="secao-sobre">
+      <div class="container sobre-grelha">
+        <figure class="sobre-figura">
+          <img
+            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+            alt="Grãos de café recém-torrados a arrefecer no tambor de torrefação"
+            loading="lazy"
+          >
+          <figcaption class="sobre-legenda">
+            Controlo térmico preciso: curvas de torra desenvolvidas à medida de cada altitude.
+          </figcaption>
+        </figure>
+
+        <div class="sobre-texto">
+          <span class="etiqueta-secao">A Nossa Filosofia</span>
+          <h2>Da colheita seletiva à extração perfeita.</h2>
+          <p>
+            Na <strong>Torra Alta</strong>, acreditamos que o café de especialidade é uma expressão agrícola única. Trabalhamos em comércio direto com quintas familiares na Etiópia, Colômbia e Brasil, garantindo remuneração justa e rastreabilidade total.
+          </p>
+          <p>
+            Cada lote é torrado sob encomenda e expedido nas primeiras 48 horas após a torra, assegurando frescura máxima quer prepare um espresso encorpado ou um café de filtro delicado em V60.
+          </p>
+
+          <div class="pilares-lista">
+            <div class="pilar-item">
+              <strong>+86 pts</strong>
+              <span>Pontuação SCA mínima</span>
+            </div>
+            <div class="pilar-item">
+              <strong>100%</strong>
+              <span>Arábica de origem única</span>
+            </div>
+            <div class="pilar-item">
+              <strong>48h</strong>
+              <span>Envio após a torra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECÇÃO DE PRODUTOS (CATÁLOGO COM ARTIGOS SEMÂNTICOS) -->
+    <section id="cafes" class="secao-produtos">
+      <div class="container">
+        <header class="secao-cabecalho">
+          <span class="etiqueta-secao">Seleção Sazonal</span>
+          <h2 class="titulo-secao">Os Nossos Cafés de Especialidade</h2>
+          <p class="descricao-secao">
+            Embalagens de 250g com válvula desgaseificadora. Escolha o seu perfil sensorial favorito e adicione ao cesto.
+          </p>
+        </header>
+
+        <div class="produtos-grelha">
+          <!-- Produto 1 -->
+          <article class="cartao-produto">
+            <div class="produto-imagem-wrapper">
+              <span class="produto-badge">Torra Clara · Filtro</span>
+              <img
+                src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80"
+                alt="Embalagem de café Etiópia Yirgacheffe"
+                loading="lazy"
+              >
+            </div>
+            <div class="produto-corpo">
+              <span class="produto-notas">Jasmim · Bergamota · Pêssego</span>
+              <h3 class="produto-titulo">Etiópia Yirgacheffe</h3>
+              <p class="produto-descricao">
+                Cultivado a 2.100 metros de altitude e processado por via lavada. Apresenta acidez cítrica vibrante e final floral prolongado.
+              </p>
+              <div class="produto-rodape">
+                <span class="produto-preco">14,50 € <small>/ 250g</small></span>
+                <button
+                  type="button"
+                  class="btn btn-primario"
+                  onclick="adicionarAoCarrinho('Etiópia Yirgacheffe', 14.50)"
+                >
+                  Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 2 -->
+          <article class="cartao-produto">
+            <div class="produto-imagem-wrapper">
+              <span class="produto-badge">Torra Média · Versátil</span>
+              <img
+                src="https://images.unsplash.com/photo-1587734195507-6f595fb85757?auto=format&fit=crop&w=800&q=80"
+                alt="Grãos de café Colômbia Huila"
+                loading="lazy"
+              >
+            </div>
+            <div class="produto-corpo">
+              <span class="produto-notas">Caramelo · Maçã Vermelha · Cacau</span>
+              <h3 class="produto-titulo">Colômbia Huila Reserva</h3>
+              <p class="produto-descricao">
+                Equilíbrio exemplar entre doçura natural e corpo aveludado. Ideal tanto para métodos de filtro como para espresso moderno.
+              </p>
+              <div class="produto-rodape">
+                <span class="produto-preco">13,20 € <small>/ 250g</small></span>
+                <button
+                  type="button"
+                  class="btn btn-primario"
+                  onclick="adicionarAoCarrinho('Colômbia Huila Reserva', 13.20)"
+                >
+                  Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 3 -->
+          <article class="cartao-produto">
+            <div class="produto-imagem-wrapper">
+              <span class="produto-badge">Torra Média-Escura · Espresso</span>
+              <img
+                src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80"
+                alt="Chávena de espresso com crema densa Brasil Cerrado"
+                loading="lazy"
+              >
+            </div>
+            <div class="produto-corpo">
+              <span class="produto-notas">Avelã Torrada · Chocolate Negro</span>
+              <h3 class="produto-titulo">Brasil Cerrado Mineiro</h3>
+              <p class="produto-descricao">
+                Processo natural seco ao sol. Baixa acidez, crema persistente e doçura intensa de chocolate negro e frutos secos.
+              </p>
+              <div class="produto-rodape">
+                <span class="produto-preco">11,90 € <small>/ 250g</small></span>
+                <button
+                  type="button"
+                  class="btn btn-primario"
+                  onclick="adicionarAoCarrinho('Brasil Cerrado Mineiro', 11.90)"
+                >
+                  Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECÇÃO SERVIÇOS & EXPERIÊNCIAS -->
+    <section id="servicos" class="secao-servicos">
+      <div class="container">
+        <header class="secao-cabecalho">
+          <span class="etiqueta-secao">Além da Embalagem</span>
+          <h2 class="titulo-secao">Serviços e Experiências</h2>
+          <p class="descricao-secao">
+            Acompanhamos particulares, cafetarias e empresas na descoberta do verdadeiro potencial do café de especialidade.
+          </p>
+        </header>
+
+        <div class="servicos-grelha">
+          <article class="cartao-servico">
+            <div class="servico-icone" aria-hidden="true">📦</div>
+            <h3>Subscrição Mensal</h3>
+            <p>
+              Receba todos os meses em casa dois microlotes exclusivos selecionados pelo nosso mestre de torra, com portes gratuitos.
+            </p>
+          </article>
+
+          <article class="cartao-servico">
+            <div class="servico-icone" aria-hidden="true">🎓</div>
+            <h3>Workshops de Barista</h3>
+            <p>
+              Formações práticas aos sábados sobre extração de espresso, métodos manuais (V60, Chemex, AeroPress) e Latte Art.
+            </p>
+          </article>
+
+          <article class="cartao-servico">
+            <div class="servico-icone" aria-hidden="true">🏢</div>
+            <h3>Fornecimento B2B</h3>
+            <p>
+              Consultoria, calibração de moinhos e fornecimento contínuo de café recém-torrado para restaurantes, hotéis e escritórios.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECÇÃO DE CONTACTO & FORMULÁRIO -->
+    <section id="contacto" class="secao-contacto">
+      <div class="container contacto-grelha">
+        <div class="contacto-info">
+          <span class="etiqueta-secao">Fale Connosco</span>
+          <h2>Visite a nossa sala de provas ou peça uma proposta.</h2>
+          <p>
+            Tem dúvidas sobre qual moagem escolher ou pretende agendar uma prova privada na nossa torrefação? Preencha o formulário e responderemos em menos de 24 horas.
+          </p>
+
+          <div class="contacto-detalhes">
+            <div class="detalhe-item">
+              <div class="detalhe-icone" aria-hidden="true">📍</div>
+              <div>
+                <strong>Torrefação &amp; Cafetaria</strong>
+                <span>Rua da Escola Politécnica 142, Lisboa</span>
+              </div>
+            </div>
+
+            <div class="detalhe-item">
+              <div class="detalhe-icone" aria-hidden="true">🕒</div>
+              <div>
+                <strong>Horário de Funcionamento</strong>
+                <span>Segunda a Sábado: 08h30 – 19h00</span>
+              </div>
+            </div>
+
+            <div class="detalhe-item">
+              <div class="detalhe-icone" aria-hidden="true">✉️</div>
+              <div>
+                <strong>Correio Eletrónico</strong>
+                <span>ola@torraalta.pt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="formulario-cartao" id="form-contacto" onsubmit="enviarFormulario(event)">
+          <div class="campo-grupo">
+            <label for="nome">Nome Completo *</label>
+            <input type="text" id="nome" name="nome" class="campo-controlo" placeholder="Ex: Joana Martins" required>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="email">Endereço de E-mail *</label>
+            <input type="email" id="email" name="email" class="campo-controlo" placeholder="joana@exemplo.pt" required>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto" class="campo-controlo">
+              <option value="encomenda">Dúvida sobre Encomenda / Moagem</option>
+              <option value="workshop">Inscrição em Workshop de Barista</option>
+              <option value="b2b">Parceria Comercial / Empresas</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" class="campo-controlo" placeholder="Escreva aqui a sua mensagem..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primario" style="width: 100%;">Enviar Mensagem</button>
+
+          <div id="feedback-formulario" class="feedback-formulario" role="status">
+            Mensagem enviada com sucesso! A nossa equipa entrará em contacto brevemente.
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ (FOOTER)
+       ======================================================================== -->
+  <footer class="rodape-principal">
+    <div class="container rodape-conteudo">
+      <p>&copy; 2026 Torra Alta — Cafés de Especialidade. Todos os direitos reservados.</p>
+      <ul class="rodape-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cafes">Catálogo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL INTERATIVO DO CARRINHO DE COMPRAS
+       ======================================================================== -->
+  <aside class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal-carrinho" role="dialog" aria-labelledby="titulo-modal-carrinho">
+      <div class="modal-cabecalho">
+        <h3 id="titulo-modal-carrinho">O Seu Cesto</h3>
+        <button type="button" class="btn-fechar-modal" id="fechar-carrinho" aria-label="Fechar cesto">&times;</button>
+      </div>
+
+      <div class="modal-corpo" id="lista-itens-carrinho">
+        <p class="carrinho-vazio">O seu cesto ainda está vazio. Adicione um café de especialidade para começar.</p>
+      </div>
+
+      <div class="modal-rodape">
+        <div class="linha-total">
+          <span>Total Estimado</span>
+          <span id="valor-total-carrinho">0,00 €</span>
+        </div>
+        <button type="button" class="btn btn-primario" style="width: 100%;" onclick="finalizarEncomenda()">
+          Finalizar Encomenda
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notificação Flutuante -->
+  <div class="toast-notificacao" id="toast-notificacao" role="status"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LEVE PARA INTERATIVIDADE DO CARRINHO E FORMULÁRIO
+       ======================================================================== -->
+  <script>
+    // Estado do carrinho de compras
+    let carrinho = [];
+
+    const modalOverlay = document.getElementById('modal-overlay');
+    const btnAbrirCarrinho = document.getElementById('abrir-carrinho');
+    const btnFecharCarrinho = document.getElementById('fechar-carrinho');
+    const listaItensEl = document.getElementById('lista-itens-carrinho');
+    const contadorCarrinhoEl = document.getElementById('contador-carrinho');
+    const valorTotalEl = document.getElementById('valor-total-carrinho');
+    const toastEl = document.getElementById('toast-notificacao');
+
+    // Abrir e fechar modal do carrinho
+    btnAbrirCarrinho.addEventListener('click', () => {
+      modalOverlay.classList.add('aberto');
+      modalOverlay.setAttribute('aria-hidden', 'false');
+    });
+
+    btnFecharCarrinho.addEventListener('click', fecharModalCarrinho);
+
+    modalOverlay.addEventListener('click', (evento) => {
+      if (evento.target === modalOverlay) {
+        fecharModalCarrinho();
+      }
+    });
+
+    function fecharModalCarrinho() {
+      modalOverlay.classList.remove('aberto');
+      modalOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    // Fechar menu mobile ao clicar num link
+    function fecharMenuMobile() {
+      const checkbox = document.getElementById('menu-toggle');
+      if (checkbox) checkbox.checked = false;
+    }
+
+    // Adicionar produto ao carrinho
+    function adicionarAoCarrinho(nome, preco) {
+      const existente = carrinho.find(item => item.nome === nome);
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        carrinho.push({ nome, preco, quantidade: 1 });
+      }
+      atualizarInterfaceCarrinho();
+      mostrarToast(`"${nome}" adicionado ao cesto!`);
+    }
+
+    // Remover item do carrinho
+    function removerDoCarrinho(indice) {
+      carrinho.splice(indice, 1);
+      atualizarInterfaceCarrinho();
+    }
+
+    // Atualizar renderização do modal e contadores
+    function atualizarInterfaceCarrinho() {
+      const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+      const totalPreco = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+
+      contadorCarrinhoEl.textContent = totalItens;
+      valorTotalEl.textContent = totalPreco.toFixed(2).replace('.', ',') + ' €';
+
+      if (carrinho.length === 0) {
+        listaItensEl.innerHTML = '<p class="carrinho-vazio">O seu cesto ainda está vazio. Adicione um café de especialidade para começar.</p>';
+        return;
+      }
+
+      listaItensEl.innerHTML = carrinho.map((item, idx) => `
+        <div class="item-carrinho">
+          <div class="item-carrinho-info">
+            <h4>${item.nome} (x${item.quantidade})</h4>
+            <span>${(item.preco * item.quantidade).toFixed(2).replace('.', ',')} €</span>
+          </div>
+          <button type="button" class="btn-remover-item" onclick="removerDoCarrinho(${idx})">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    // Simular finalização de encomenda sem usar alert()
+    function finalizarEncomenda() {
+      if (carrinho.length === 0) {
+        mostrarToast('Adicione pelo menos um café antes de finalizar.');
+        return;
+      }
+      carrinho = [];
+      atualizarInterfaceCarrinho();
+      fecharModalCarrinho();
+      mostrarToast('Encomenda registada! Obrigado por escolher a Torra Alta.');
+    }
+
+    // Submissão do formulário de contacto sem recarregar a página
+    function enviarFormulario(evento) {
+      evento.preventDefault();
+      const feedback = document.getElementById('feedback-formulario');
+      feedback.classList.add('ativo');
+      evento.target.reset();
+      setTimeout(() => {
+        feedback.classList.remove('ativo');
+      }, 5000);
+    }
+
+    // Exibir notificação temporária
+    let timeoutToast;
+    function mostrarToast(mensagem) {
+      toastEl.textContent = mensagem;
+      toastEl.classList.add('visivel');
+      clearTimeout(timeoutToast);
+      timeoutToast = setTimeout(() => {
+        toastEl.classList.remove('visivel');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
